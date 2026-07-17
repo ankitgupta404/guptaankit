@@ -1,35 +1,31 @@
-# Logs
+# Logs and runtime data
 logs
 *.log
 npm-debug.log*
-
-# Runtime data
 pids
 *.pid
 *.seed
 *.pid.lock
-
-
 .nyc_output
 
-# Dependency directories
+# Dependencies and package-manager caches
 node_modules/
-jspm_packages/
-
-# Typescript v1 declaration files
-typings/
-
-# Optional npm cache directory
-.npm
-
+.npm/
 *.tgz
 
-# dotenv environment variable files
-.env*
-
-# js files 
+# Generated CDK and TypeScript output
+cdk.out/
 *.js
+*.js.map
+*.d.ts
+*.tsbuildinfo
 
-# Mac files
+# Local credentials and environment files
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS files
 .DS_Store
-

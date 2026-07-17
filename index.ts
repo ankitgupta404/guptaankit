@@ -1,34 +1,28 @@
 #!/usr/bin/env node
-import cdk = require('@aws-cdk/core');
+import { App, Stack, StackProps } from 'aws-cdk-lib';
+import { Construct } from 'constructs';
 import { StaticSite } from './static-site';
 
-/**
- * This stack relies on getting the domain name from CDK context.
- * Use 'cdk synth -c domain=mystaticsite.com -c subdomain=www'
- * Or add the following to cdk.json:
- * {
- *   "context": {
- *     "domain": "mystaticsite.com",
- *     "subdomain": "www"
- *   }
- * }
-**/
-class MyStaticSiteStack extends cdk.Stack {
-    constructor(parent: cdk.App, name: string, props: cdk.StackProps) {
-        super(parent, name, props);
+class MyStaticSiteStack extends Stack {
+  constructor(scope: Construct, id: string, props: StackProps) {
+    super(scope, id, props);
 
-        new StaticSite(this, 'StaticSite', {
-            domainName: this.node.tryGetContext('domain'),
-            siteSubDomain: this.node.tryGetContext('subdomain'),
-        });
+    const domainName = requiredContext(this, 'domain');
+    const siteSubDomain = requiredContext(this, 'subdomain');
 
-   }
+    new StaticSite(this, 'StaticSite', { domainName, siteSubDomain });
+  }
 }
 
-const app = new cdk.App();
+function requiredContext(scope: Construct, key: string): string {
+  const value = scope.node.tryGetContext(key);
+  if (typeof value !== 'string' || value.trim().length === 0) {
+    throw new Error(`Missing required CDK context value: ${key}`);
+  }
+  return value;
+}
 
-new MyStaticSiteStack(app, 'MyStaticSite', { env: {
-    region: 'eu-north-1'
-}});
-
-app.synth();
+const app = new App();
+new MyStaticSiteStack(app, 'MyStaticSite', {
+  env: { region: 'eu-north-1' },
+});
