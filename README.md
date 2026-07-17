@@ -1,23 +1,26 @@
-#static website
+# Static website
 
-The `cdk.json` is the starting which tell cdk how to execute the app. 
+AWS CDK infrastructure for a private S3 origin served through CloudFront over
+HTTPS. Route53 aliases serve both the apex and configured subdomain.
 
-## Useful commands
+## Prerequisites
 
- * `npm run build`   compile typescript to js
- * `npm run watch`   watch for changes and compile
- * `npm run test`    perform the jest unit tests
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk synth`       emits the synthesized CloudFormation template
+- Node.js 20 or newer
+- AWS credentials for the target account
+- An existing Route53 public hosted zone
+- A current CDK bootstrap stack (run `npx cdk bootstrap` if required)
 
+## Commands
 
-## Pre-req
+```sh
+npm ci
+npm run build
+npm run security:audit
+npm run synth -- -c domain=example.com -c subdomain=www
+npx cdk deploy -c domain=example.com -c subdomain=www
+```
 
-
-
- ## in order to run this project , please use following commands 
-1) npm install -g aws-cdk
-2) npm install
-3) npm run build
-4) cdk deploy -c domain=guptaankit.com -c subdomain=www
+Deployment changes AWS infrastructure. Review `cdk diff` and the synthesized
+CloudFormation before deploying. See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) for
+the audit findings, dependency migration notes, verification status, and
+remaining risks.

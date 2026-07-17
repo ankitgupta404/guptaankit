@@ -1,31 +1,25 @@
 {
   "name": "static-site",
   "version": "1.0.0",
+  "private": true,
   "description": "Infrastructure for an HTTPS static site using S3 and CloudFront",
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
-    "cdk": "cdk"
+    "build": "tsc --noEmit",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "security:audit": "npm audit --audit-level=high"
   },
-  "author": {
-    "name": "Amazon Web Services",
-    "url": "https://aws.amazon.com",
-    "organization": true
+  "engines": {
+    "node": ">=20"
   },
-  "license": "Apache-2.0",
   "devDependencies": {
-    "@types/node": "^10.17.0",
-    "typescript": "~3.7.2"
+    "@types/node": "22.10.2",
+    "aws-cdk": "2.177.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.7.3"
   },
   "dependencies": {
-    "@aws-cdk/aws-certificatemanager": "*",
-    "@aws-cdk/aws-cloudfront": "*",
-    "@aws-cdk/aws-iam": "*",
-    "@aws-cdk/aws-route53": "*",
-    "@aws-cdk/aws-route53-targets": "*",
-    "@aws-cdk/aws-s3": "*",
-    "@aws-cdk/aws-s3-deployment": "*",
-    "@aws-cdk/core": "*",
-    "aws-cdk": "*"
+    "aws-cdk-lib": "2.177.0",
+    "constructs": "10.4.2"
   }
 }
