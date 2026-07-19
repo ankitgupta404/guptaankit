@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sortPosts, tagSlug } from '../../lib/posts';
+const posts = sortPosts(await getCollection('posts'));
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) => a.localeCompare(b));
+---
+<BaseLayout title="Tags" description="Browse posts by tag.">
+  <h1>Tags</h1>
+  <ul class="tags">{tags.map((tag) => <li><a class="tag" href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}</ul>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sortPosts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = sortPosts(await getCollection('posts'));
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({ params: { tag: tagSlug(tag) }, props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) } }));
+}
+interface Props { tag: string; posts: CollectionEntry<'posts'>[] }
+const { tag, posts } = Astro.props;
+---
+<BaseLayout title={`Posts tagged ${tag}`} description={`Posts tagged ${tag}.`}>
+  <h1>Posts tagged “{tag}”</h1>
+  <PostList posts={posts} />
+</BaseLayout>

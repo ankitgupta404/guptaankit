@@ -1,0 +1,23 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, sortPosts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return sortPosts(await getCollection('posts')).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="meta">Published <time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time></p>
+      {post.data.tags.length > 0 && <ul class="tags" aria-label="Tags">{post.data.tags.map((tag) => <li><a class="tag" href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}</ul>}
+    </header>
+    {post.data.image && <img src={post.data.image} alt="" />}
+    <Content />
+  </article>
+</BaseLayout>
