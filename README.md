@@ -1,23 +1,33 @@
-#static website
+# guptaankit.com
 
-The `cdk.json` is the starting which tell cdk how to execute the app. 
+A dark, accessible static blog built with [Astro](https://astro.build). Posts are plain Markdown, with generated post and tag pages.
 
-## Useful commands
+## Local development
 
- * `npm run build`   compile typescript to js
- * `npm run watch`   watch for changes and compile
- * `npm run test`    perform the jest unit tests
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk synth`       emits the synthesized CloudFormation template
+Use Node.js 20 or newer.
 
+```sh
+npm install
+npm run dev
+npm run build
+```
 
-## Pre-req
+Add posts under `src/content/blog`. Frontmatter supports `title`, `description`, `published`, optional `updated`, `draft`, `tags`, `image`, and `imageAlt`. Put directly referenced images and GIFs in `public/images`.
 
+## Infrastructure
 
+`infrastructure/template.yaml` provisions a private, encrypted S3 bucket, CloudFront with origin access control, an ACM certificate, Route 53 records, the `www` redirect, and a least-privilege GitHub deployment role. Deploy this stack in **us-east-1** because CloudFront requires its ACM certificate there.
 
- ## in order to run this project , please use following commands 
-1) npm install -g aws-cdk
-2) npm install
-3) npm run build
-4) cdk deploy -c domain=guptaankit.com -c subdomain=www
+The template accepts the Route 53 hosted zone ID and an existing GitHub Actions OIDC provider ARN. Creating that account-level provider is intentionally separate so one provider can be shared safely by multiple repositories.
+
+After provisioning, configure these GitHub repository variables from stack outputs:
+
+- `AWS_DEPLOY_ROLE_ARN`
+- `SITE_BUCKET`
+- `CLOUDFRONT_DISTRIBUTION_ID`
+
+The deployment workflow should run only on pushes to `main` after an approved PR is merged, build `dist`, sync it to S3, and invalidate CloudFront. No long-lived AWS credentials are required.
+
+## Scope
+
+Search and comments are deferred to v2.
