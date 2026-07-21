@@ -8,7 +8,12 @@ export async function getStaticPaths() {
   const posts = visiblePosts(await getCollection('blog'));
   return allTags(posts).map((tag) => ({
     params: { tag: tag.slug },
-    props: { name: tag.name, posts: posts.filter((post) => post.data.tags.some((value) => tagSlug(value) === tag.slug)) }
+    props: {
+      name: tag.name,
+      posts: posts.filter((post: Post) =>
+        post.data.tags.some((value: string) => tagSlug(value) === tag.slug)
+      )
+    }
   }));
 }
 

@@ -5,13 +5,13 @@ import { tagSlug, visiblePosts, type Post } from '../../lib/blog';
 
 export async function getStaticPaths() {
   const posts = visiblePosts(await getCollection('blog'));
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post: Post) => ({ params: { id: post.id }, props: { post } }));
 }
 
 interface Props { post: Post }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const date = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
+const date = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article class="prose post">
@@ -21,7 +21,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
       <p class="lede">{post.data.description}</p>
       {post.data.tags.length > 0 && (
         <ul class="tags" aria-label="Tags">
-          {post.data.tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>#{tag}</a></li>)}
+          {post.data.tags.map((tag: string) => <li><a href={`/tags/${tagSlug(tag)}/`}>#{tag}</a></li>)}
         </ul>
       )}
     </header>
