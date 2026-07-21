@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allTags, visiblePosts } from '../../lib/blog';
+
+const tags = allTags(visiblePosts(await getCollection('blog')));
+---
+<BaseLayout title="Tags" description="Browse writing by topic.">
+  <section class="page">
+    <p class="eyebrow">Topics</p>
+    <h1>Tags</h1>
+    <p class="lede">Browse all writing by topic.</p>
+    <ul class="tag-index">
+      {tags.map((tag) => (
+        <li><a href={`/tags/${tag.slug}/`}><span>#{tag.name}</span><small>{tag.count} {tag.count === 1 ? 'post' : 'posts'}</small></a></li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
